@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HERFE · Ropa y sandalias con estilo editorial. Compra directa y pedidos por WhatsApp.">
+  <title>HERFE | Ropa y sandalias con estilo editorial</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-contenido">
+
+      <a href="index.html" class="logo">HERFE<span>.</span></a>
+
+      <div class="buscador-wrapper expandible">
+        <form id="form-buscador" class="buscador-form">
+          <input
+            type="text"
+            id="buscador-input"
+            class="buscador-input"
+            placeholder="Buscar productos, colores o categorías..."
+            autocomplete="off"
+            aria-label="Buscar productos"
+          >
+          <button type="submit" class="buscador-btn" aria-label="Realizar búsqueda">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="categorias-dropdown" id="categorias-dropdown">
+          <div class="categorias-dropdown-titulo">Explorar por categoría</div>
+          <div class="categorias-lista-chips">
+            <a href="tienda.html?categoria=Ropa" class="categoria-chip">👗 Ropa</a>
+            <a href="tienda.html?categoria=Sandalias" class="categoria-chip">👡 Sandalias</a>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-menu" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span class="barra"></span>
+        <span class="barra"></span>
+        <span class="barra"></span>
+      </button>
+
+      <nav id="menu" class="menu" aria-label="Navegación principal">
+        <a href="tienda.html" class="menu-enlace">Tienda</a>
+        <a href="#acerca" class="menu-enlace">Nosotros</a>
+        <button class="btn-carrito-header" id="btn-abrir-carrito" aria-label="Ver carrito">
+          <span>Carrito</span>
+          <span class="badge-contador" id="contador">0</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero-editorial">
+      <div class="hero-editorial-texto">
+        <span class="hero-eyebrow">HERFE · Colección 2026</span>
+        <h1>Moda cotidiana con <em>alma editorial</em>.</h1>
+        <p>Ropa y sandalias seleccionadas para vestir todos los días con intención. Compra directa, atención cercana y entrega coordinada por WhatsApp.</p>
+        <div class="hero-editorial-acciones">
+          <a href="tienda.html" class="btn btn-primario">Ver catálogo</a>
+          <a href="#acerca" class="btn btn-secundario">Conoce HERFE</a>
+        </div>
+      </div>
+
+      <div class="hero-editorial-tarjetas">
+        <a href="tienda.html?categoria=Ropa" class="hero-categoria-card">
+          <span class="hero-card-eyebrow">18 piezas · Unitalla</span>
+          <h3>Ropa</h3>
+          <p>Pijamas, faldas, pants y sudaderas en varios colores y texturas.</p>
+          <span class="hero-card-link">Explorar ropa →</span>
+        </a>
+        <a href="tienda.html?categoria=Sandalias" class="hero-categoria-card">
+          <span class="hero-card-eyebrow">Tallas 23 a 26 MX</span>
+          <h3>Sandalias</h3>
+          <p>Diseños ligeros y versátiles para el día a día, disponibles por color.</p>
+          <span class="hero-card-link">Explorar sandalias →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lookbook-seccion" aria-label="Lookbook HERFE">
+      <div class="lookbook-encabezado">
+        <div>
+          <span class="hero-eyebrow">Lookbook</span>
+          <h2>Combina a tu manera</h2>
+        </div>
+        <p>Tres puntos de partida para armar tu look HERFE.</p>
+      </div>
+
+      <div class="lookbook-grid">
+        <a href="producto.html?id=1" class="lookbook-card">
+          <img src="assets/img/p01.png" alt="Pantalón Pijama HERFE" loading="lazy">
+          <div class="lookbook-caption">
+            <span>Descanso</span>
+            <strong>Pantalón Pijama</strong>
+          </div>
+        </a>
+        <a href="producto.html?id=13" class="lookbook-card">
+          <img src="assets/img/p13.png" alt="Poncho Cuadros Varios Colores HERFE" loading="lazy">
+          <div class="lookbook-caption">
+            <span>Capas</span>
+            <strong>Poncho Cuadros</strong>
+          </div>
+        </a>
+        <a href="producto.html?id=19" class="lookbook-card">
+          <img src="assets/img/p19.png" alt="Sandalias HERFE" loading="lazy">
+          <div class="lookbook-caption">
+            <span>Sandalias</span>
+            <strong>Sandalias</strong>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="hero-carrusel-seccion">
+      <div class="carrusel-encabezado">
+        <div class="carrusel-titulos">
+          <h2>Piezas destacadas</h2>
+          <p>Una selección de HERFE para empezar por lo esencial.</p>
+        </div>
+        <div class="carrusel-controles-nav">
+          <button id="carrusel-btn-prev" class="btn-carrusel-nav" aria-label="Anterior">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button id="carrusel-btn-next" class="btn-carrusel-nav" aria-label="Siguiente">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carrusel-viewport">
+        <div class="carrusel-track" id="carrusel-track"></div>
+      </div>
+
+      <div class="carrusel-dots" id="carrusel-dots"></div>
+    </section>
+
+    <section id="acerca" class="acerca-seccion">
+      <div class="acerca-contenido">
+
+        <div class="acerca-texto">
+          <span class="acerca-subtitulo">Nuestra esencia y compromiso</span>
+          <h2>¿Quiénes somos?</h2>
+          <p>
+            HERFE nace como un proyecto dedicado a acercar ropa y sandalias de estilo contemporáneo a precios accesibles. Seleccionamos cada pieza pensando en la comodidad, el color y la versatilidad del día a día.
+          </p>
+          <p>
+            Creemos en una compra cercana y transparente: sin intermediarios, con atención personal por WhatsApp y con la posibilidad de resolver dudas de talla, color y disponibilidad antes de confirmar tu pedido.
+          </p>
+
+          <div class="acerca-grid-features">
+            <div class="feature-card">
+              <span class="feature-icono">✨</span>
+              <h4>Selección cuidada</h4>
+              <p>Piezas elegidas por su comodidad, caída y variedad de color.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icono">💬</span>
+              <h4>Atención directa</h4>
+              <p>Chat personal para resolver dudas y confirmar tu pedido.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icono">⚡</span>
+              <h4>Compra ágil</h4>
+              <p>Sin registros complicados: elige, arma tu carrito y envía.</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-icono">📦</span>
+              <h4>Entrega coordinada</h4>
+              <p>Acordamos contigo la forma y el tiempo de entrega.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="acerca-imagen-box">
+          <img src="assets/img/p13.png" alt="Poncho de cuadros HERFE" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+    <section class="contacto-editorial-band" id="contacto">
+      <div>
+        <span class="contacto-eyebrow">Contacto directo</span>
+        <h2>Hablemos de tu próximo pedido.</h2>
+        <p>Escríbenos y con gusto te ayudamos a elegir talla, color y disponibilidad.</p>
+      </div>
+      <div class="contacto-acciones">
+        <a href="mailto:distribuidora.herfe@gmail.com" class="btn btn-primario">✉️ distribuidora.herfe@gmail.com</a>
+        <button class="btn btn-secundario" type="button" onclick="copiarCorreoContacto()">Copiar correo</button>
+        <span id="contacto-copiado-msg" class="contacto-copiado-msg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="carrito-drawer" id="carrito-drawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <h3>Tu carrito</h3>
+      <button class="btn-cerrar-drawer" id="btn-cerrar-drawer" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-lista-items"></div>
+
+    <div class="drawer-footer">
+      <div class="drawer-total-fila">
+        <span>Total:</span>
+        <span id="drawer-total-precio">$0.00 MXN</span>
+      </div>
+      <div class="drawer-acciones">
+        <button class="btn btn-whatsapp btn-bloque" id="btn-drawer-checkout">📲 Enviar Pedido por WhatsApp</button>
+        <a href="carrito.html" class="btn btn-secundario btn-bloque">Ver carrito completo</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="ticket-modal-overlay" role="dialog" aria-modal="true">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <div class="ticket-header-icono">✓</div>
+        <h3>Tu ticket está listo</h3>
+        <p>Revisa tu pedido y envíalo por WhatsApp para confirmarlo</p>
+      </div>
+
+      <div class="ticket-cuerpo">
+        <div class="ticket-meta-info">
+          <span>Ticket: <strong class="ticket-numero" id="ticket-numero">#TK-000000</strong></span>
+          <span id="ticket-fecha">--/--/----</span>
+        </div>
+
+        <div class="ticket-divider-dentado"></div>
+
+        <div class="ticket-lista-articulos" id="ticket-articulos-lista"></div>
+
+        <div class="ticket-total-fila">
+          <span>Total del pedido:</span>
+          <span id="ticket-total-valor">$0.00 MXN</span>
+        </div>
+
+        <div class="ticket-alerta-info">
+          <span>📱</span>
+          <div>
+            <strong>Pedido por WhatsApp:</strong> Al enviar se abrirá un chat con HERFE con el resumen de tu pedido y tu folio.
+          </div>
+        </div>
+
+        <div class="ticket-acciones">
+          <a class="btn btn-whatsapp btn-bloque" id="btn-enviar-whatsapp" href="#" target="_blank" rel="noopener">📲 Enviar Pedido por WhatsApp</a>
+          <button class="btn btn-primario btn-bloque" id="btn-cerrar-ticket">Aceptar y continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-contenido">
+      <div class="footer-col">
+        <h4 class="logo footer-logo">HERFE<span>.</span></h4>
+        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por WhatsApp.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+          <li><a href="index.html#acerca">Nosotros</a></li>
+          <li><a href="carrito.html">Mi carrito</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul class="footer-links">
+          <li><a href="tienda.html?categoria=Ropa">Ropa</a></li>
+          <li><a href="tienda.html?categoria=Sandalias">Sandalias</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contacto">
+        <h4>Contacto directo</h4>
+        <p><a href="mailto:distribuidora.herfe@gmail.com">distribuidora.herfe@gmail.com</a></p>
+        <p>Pedidos y dudas por WhatsApp.</p>
+      </div>
+    </div>
+    <div class="footer-bottom footer-legal-bar">
+      &copy; 2026 <strong>DISTRIBUIDORA HERFE SA DE CV</strong>. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script src="productos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
