@@ -308,7 +308,6 @@ function renderTarjetaProducto(producto, conBadge) {
         <span class="producto-card-categoria">${escaparHtml(producto.categoria)}</span>
         <h3 class="producto-card-titulo">${escaparHtml(producto.nombre)}</h3>
         <p class="producto-card-desc">${escaparHtml(producto.descripcionCorta)}</p>
-        ${renderSwatches(producto, false)}
         <div class="producto-card-precios">
           <span class="precio-actual">${formatearMoneda(producto.precio)}</span>
         </div>
