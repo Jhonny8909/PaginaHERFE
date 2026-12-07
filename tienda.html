@@ -46,7 +46,6 @@
 
       <nav id="menu" class="menu" aria-label="Navegación principal">
         <a href="tienda.html" class="menu-enlace activo">Tienda</a>
-        <a href="index.html#acerca" class="menu-enlace">Nosotros</a>
         <button class="btn-carrito-header" id="btn-abrir-carrito" aria-label="Ver carrito">
           <span>Carrito</span>
           <span class="badge-contador" id="contador">0</span>
@@ -86,7 +85,7 @@
         <span id="drawer-total-precio">$0.00 MXN</span>
       </div>
       <div class="drawer-acciones">
-        <button class="btn btn-whatsapp btn-bloque" id="btn-drawer-checkout">📲 Enviar Pedido por WhatsApp</button>
+        <button class="btn btn-primario btn-bloque" id="btn-drawer-checkout">Enviar pedido por correo</button>
         <a href="carrito.html" class="btn btn-secundario btn-bloque">Ver carrito completo</a>
       </div>
     </div>
@@ -97,7 +96,7 @@
       <div class="ticket-header">
         <div class="ticket-header-icono">✓</div>
         <h3>Tu ticket está listo</h3>
-        <p>Revisa tu pedido y envíalo por WhatsApp para confirmarlo</p>
+        <p>Revisa tu pedido y completa tus datos para enviarlo por correo</p>
       </div>
 
       <div class="ticket-cuerpo">
@@ -115,17 +114,25 @@
           <span id="ticket-total-valor">$0.00 MXN</span>
         </div>
 
-        <div class="ticket-alerta-info">
-          <span>📱</span>
-          <div>
-            <strong>Pedido por WhatsApp:</strong> Al enviar se abrirá un chat con HERFE con el resumen de tu pedido y tu folio.
+        <form id="pedido-form" class="pedido-form">
+          <div class="pedido-form-grid">
+            <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+            <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+            <label>Teléfono<input type="tel" name="telefono" autocomplete="tel"></label>
+            <label>Código postal<input type="text" name="codigo_postal" autocomplete="postal-code"></label>
           </div>
-        </div>
-
-        <div class="ticket-acciones">
-          <a class="btn btn-whatsapp btn-bloque" id="btn-enviar-whatsapp" href="#" target="_blank" rel="noopener">📲 Enviar Pedido por WhatsApp</a>
-          <button class="btn btn-primario btn-bloque" id="btn-cerrar-ticket">Aceptar y continuar</button>
-        </div>
+          <label>Dirección o indicaciones de entrega<textarea name="direccion" rows="3" autocomplete="street-address"></textarea></label>
+          <input type="hidden" name="ticket">
+          <input type="hidden" name="pedido_fecha">
+          <input type="hidden" name="pedido_total">
+          <input type="hidden" name="pedido_resumen">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="pedido-honeypot">
+          <div class="ticket-acciones">
+            <button type="submit" class="btn btn-primario btn-bloque" id="pedido-form-submit">Enviar pedido por correo</button>
+            <button type="button" class="btn btn-secundario btn-bloque" id="btn-cerrar-ticket">Cerrar</button>
+          </div>
+          <p id="pedido-form-estado" class="pedido-form-estado" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -134,7 +141,7 @@
     <div class="footer-contenido">
       <div class="footer-col">
         <h4 class="logo footer-logo">HERFE<span>.</span></h4>
-        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por WhatsApp.</p>
+        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por correo electrónico.</p>
       </div>
       <div class="footer-col">
         <h4>Navegación</h4>
@@ -155,7 +162,7 @@
       <div class="footer-col footer-contacto">
         <h4>Contacto directo</h4>
         <p><a href="mailto:distribuidora.herfe@gmail.com">distribuidora.herfe@gmail.com</a></p>
-        <p>Pedidos y dudas por WhatsApp.</p>
+        <p>Pedidos y dudas por correo electrónico.</p>
       </div>
     </div>
     <div class="footer-bottom footer-legal-bar">

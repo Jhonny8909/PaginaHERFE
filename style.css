@@ -1380,6 +1380,76 @@ a {
   gap: 10px;
 }
 
+.pedido-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .pedido-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-card {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}
+
+.pedido-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-texto-secundario);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pedido-form input,
+.pedido-form textarea {
+  width: 100%;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-sm);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  padding: 10px 12px;
+  outline: none;
+  resize: vertical;
+}
+
+.pedido-form input:focus,
+.pedido-form textarea:focus {
+  border-color: var(--color-texto);
+  box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.08);
+}
+
+.pedido-form > label {
+  margin-bottom: 12px;
+}
+
+.pedido-honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+}
+
+.pedido-form-estado {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.pedido-form-estado.success {
+  color: #166534;
+}
+
+.pedido-form-estado.error {
+  color: #b42318;
+}
+
 /* ============================================================
    FOOTER
    ============================================================ */

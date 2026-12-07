@@ -2,7 +2,7 @@ const CONFIG_HERFE = {
   marca: "HERFE",
   razonSocial: "DISTRIBUIDORA HERFE SA DE CV",
   correoContacto: "distribuidora.herfe@gmail.com",
-  telefonoWhatsapp: "5215500000000"
+  formspreeEndpoint: "https://formspree.io/f/TU_ID_FORMSPREE"
 };
 
 const STORAGE_KEY_CARRITO = "herfe_carrito_v1";
@@ -319,15 +319,15 @@ function renderTarjetaProducto(producto, conBadge) {
     </article>`;
 }
 
-function inicializarCarrusel() {
-  const track = document.getElementById("carrusel-track");
-  const btnPrev = document.getElementById("carrusel-btn-prev");
-  const btnNext = document.getElementById("carrusel-btn-next");
-  const dotsContainer = document.getElementById("carrusel-dots");
+function inicializarCarrusel(config) {
+  const track = document.getElementById(config.trackId);
+  const btnPrev = document.getElementById(config.prevId);
+  const btnNext = document.getElementById(config.nextId);
+  const dotsContainer = document.getElementById(config.dotsId);
   if (!track) return;
 
-  const productosCarrusel = PRODUCTOS.filter(p => p.destacado);
-  track.innerHTML = productosCarrusel.map(p => renderTarjetaProducto(p, true)).join("");
+  const productosCarrusel = config.filtro(PRODUCTOS);
+  track.innerHTML = productosCarrusel.map(p => renderTarjetaProducto(p, config.conBadge === true)).join("");
 
   let currentIndex = 0;
   let cardsVisibles = calcularCardsVisibles();
@@ -676,14 +676,14 @@ function renderizarPaginaCarrito() {
       </div>
       <div class="resumen-linea">
         <span>Envío</span>
-        <span class="resumen-envio">A coordinar por WhatsApp</span>
+        <span class="resumen-envio">A coordinar por correo</span>
       </div>
       <div class="resumen-linea total">
         <span>Total</span>
         <span>${formatearMoneda(totalPrecio)}</span>
       </div>
-      <p class="resumen-nota">Al continuar se generará tu ticket y podrás enviarlo por WhatsApp para confirmar el pedido.</p>
-      <button class="btn btn-whatsapp btn-bloque" onclick="enviarPedidoDesdeCarrito()">📲 Enviar Pedido por WhatsApp</button>
+      <p class="resumen-nota">Al continuar se generará tu ticket y podrás enviarlo por correo para confirmar el pedido.</p>
+      <button class="btn btn-primario btn-bloque" onclick="enviarPedidoDesdeCarrito()">Enviar pedido por correo</button>
     </div>`;
 }
 
@@ -693,27 +693,15 @@ function enviarPedidoDesdeCarrito() {
   mostrarTicketModal(carrito, true);
 }
 
-function construirMensajeWhatsApp(articulos, ticketId) {
+function construirResumenPedido(articulos, ticketId) {
   const lineas = articulos.map(item => {
     const variante = [item.color, item.talla, item.nota].filter(Boolean).join(" / ");
     const sufijo = variante ? ` [${variante}]` : "";
-    return `• ${item.cantidad}x ${item.nombre}${sufijo} — ${formatearMoneda(item.precio * item.cantidad)}`;
+    return `${item.cantidad}x ${item.nombre}${sufijo} — ${formatearMoneda(item.precio * item.cantidad)}`;
   });
   const total = articulos.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
-  return [
-    `Hola ${CONFIG_HERFE.marca} 👋`,
-    `Quiero confirmar mi pedido ${ticketId}:`,
-    "",
-    ...lineas,
-    "",
-    `Total: ${formatearMoneda(total)}`
-  ].join("\n");
-}
-
-function construirUrlWhatsapp(articulos, ticketId) {
-  const texto = encodeURIComponent(construirMensajeWhatsApp(articulos, ticketId));
-  return `https://wa.me/${CONFIG_HERFE.telefonoWhatsapp}?text=${texto}`;
+  return `Pedido ${ticketId}\n${lineas.join("\n")}\n\nTotal: ${formatearMoneda(total)}`;
 }
 
 function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
@@ -734,7 +722,7 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
   const ticketFechaEl = document.getElementById("ticket-fecha");
   const ticketListaEl = document.getElementById("ticket-articulos-lista");
   const ticketTotalEl = document.getElementById("ticket-total-valor");
-  const enlaceWhatsapp = document.getElementById("btn-enviar-whatsapp");
+  const pedidoForm = document.getElementById("pedido-form");
 
   if (ticketNumeroEl) ticketNumeroEl.textContent = `#${ticketId}`;
   if (ticketFechaEl) ticketFechaEl.textContent = fecha;
@@ -754,19 +742,78 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
     }).join("");
   }
 
-  if (enlaceWhatsapp) {
-    enlaceWhatsapp.href = construirUrlWhatsapp(articulos, ticketId);
-    enlaceWhatsapp.setAttribute("data-vaciar", vaciarAlCerrar ? "true" : "false");
-    if (!enlaceWhatsapp.dataset.bound) {
-      enlaceWhatsapp.addEventListener("click", () => {
-        if (enlaceWhatsapp.getAttribute("data-vaciar") === "true") vaciarCarrito();
-      });
-      enlaceWhatsapp.dataset.bound = "1";
+  if (pedidoForm) {
+    pedidoForm.dataset.vaciar = vaciarAlCerrar ? "true" : "false";
+    pedidoForm.querySelector("[name='ticket']").value = `#${ticketId}`;
+    pedidoForm.querySelector("[name='pedido_fecha']").value = fecha;
+    pedidoForm.querySelector("[name='pedido_total']").value = formatearMoneda(total);
+    pedidoForm.querySelector("[name='pedido_resumen']").value = construirResumenPedido(articulos, ticketId);
+
+    const estado = document.getElementById("pedido-form-estado");
+    if (estado) estado.textContent = "";
+
+    if (!pedidoForm.dataset.bound) {
+      pedidoForm.addEventListener("submit", enviarPedidoPorFormspree);
+      pedidoForm.dataset.bound = "1";
     }
   }
 
   modal.classList.add("activo");
   document.body.style.overflow = "hidden";
+}
+
+async function enviarPedidoPorFormspree(evento) {
+  evento.preventDefault();
+
+  const form = evento.currentTarget;
+  const estado = document.getElementById("pedido-form-estado");
+  const boton = document.getElementById("pedido-form-submit");
+
+  if (CONFIG_HERFE.formspreeEndpoint.includes("TU_ID_FORMSPREE")) {
+    if (estado) {
+      estado.textContent = "Falta configurar el ID de Formspree en script.js.";
+      estado.className = "pedido-form-estado error";
+    }
+    return;
+  }
+
+  if (boton) {
+    boton.disabled = true;
+    boton.textContent = "Enviando pedido...";
+  }
+  if (estado) {
+    estado.textContent = "";
+    estado.className = "pedido-form-estado";
+  }
+
+  try {
+    const respuesta = await fetch(CONFIG_HERFE.formspreeEndpoint, {
+      method: "POST",
+      headers: {
+        "Accept": "application/json"
+      },
+      body: new FormData(form)
+    });
+
+    if (!respuesta.ok) throw new Error("No se pudo enviar el pedido");
+
+    if (estado) {
+      estado.textContent = "✓ Pedido enviado. Nos pondremos en contacto contigo por correo.";
+      estado.className = "pedido-form-estado success";
+    }
+
+    if (form.dataset.vaciar === "true") vaciarCarrito();
+    if (boton) boton.textContent = "Pedido enviado";
+  } catch (error) {
+    if (estado) {
+      estado.textContent = "No pudimos enviar el pedido. Inténtalo nuevamente.";
+      estado.className = "pedido-form-estado error";
+    }
+    if (boton) {
+      boton.disabled = false;
+      boton.textContent = "Enviar pedido por correo";
+    }
+  }
 }
 
 function cerrarTicketModal() {
@@ -815,7 +862,22 @@ function copiarCorreoContacto() {
 document.addEventListener("DOMContentLoaded", () => {
   inicializarHeader();
   actualizarVistasCarrito();
-  inicializarCarrusel();
+  inicializarCarrusel({
+    trackId: "carrusel-track",
+    prevId: "carrusel-btn-prev",
+    nextId: "carrusel-btn-next",
+    dotsId: "carrusel-dots",
+    filtro: productos => productos.filter(p => p.destacado),
+    conBadge: true
+  });
+  inicializarCarrusel({
+    trackId: "mas-carrusel-track",
+    prevId: "mas-carrusel-btn-prev",
+    nextId: "mas-carrusel-btn-next",
+    dotsId: "mas-carrusel-dots",
+    filtro: productos => productos.filter(p => !p.destacado),
+    conBadge: false
+  });
   inicializarTienda();
   inicializarDetalleProducto();
 

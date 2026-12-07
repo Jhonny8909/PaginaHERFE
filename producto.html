@@ -46,7 +46,6 @@
 
       <nav id="menu" class="menu" aria-label="Navegación principal">
         <a href="tienda.html" class="menu-enlace">Tienda</a>
-        <a href="index.html#acerca" class="menu-enlace">Nosotros</a>
         <button class="btn-carrito-header" id="btn-abrir-carrito" aria-label="Ver carrito">
           <span>Carrito</span>
           <span class="badge-contador" id="contador">0</span>
@@ -111,11 +110,8 @@
         </div>
 
         <div class="detalle-acciones">
-          <button class="btn btn-whatsapp btn-bloque" id="btn-detalle-comprar">
-            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.187-2.59-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/>
-            </svg>
-            Comprar ahora (Ticket WhatsApp)
+          <button class="btn btn-primario btn-bloque" id="btn-detalle-comprar">
+            Comprar ahora por correo
           </button>
 
           <button class="btn btn-secundario btn-bloque" id="btn-detalle-agregar">🛒 Agregar al carrito</button>
@@ -128,7 +124,7 @@
           </div>
           <div class="garantia-item">
             <span>🚚</span>
-            <span>Entrega coordinada y confirmada por WhatsApp.</span>
+            <span>Entrega coordinada y confirmada por correo electrónico.</span>
           </div>
           <div class="garantia-item">
             <span>💬</span>
@@ -156,7 +152,7 @@
         <span id="drawer-total-precio">$0.00 MXN</span>
       </div>
       <div class="drawer-acciones">
-        <button class="btn btn-whatsapp btn-bloque" id="btn-drawer-checkout">📲 Enviar Pedido por WhatsApp</button>
+        <button class="btn btn-primario btn-bloque" id="btn-drawer-checkout">Enviar pedido por correo</button>
         <a href="carrito.html" class="btn btn-secundario btn-bloque">Ver carrito completo</a>
       </div>
     </div>
@@ -167,7 +163,7 @@
       <div class="ticket-header">
         <div class="ticket-header-icono">✓</div>
         <h3>Tu ticket está listo</h3>
-        <p>Revisa tu pedido y envíalo por WhatsApp para confirmarlo</p>
+        <p>Revisa tu pedido y completa tus datos para enviarlo por correo</p>
       </div>
 
       <div class="ticket-cuerpo">
@@ -185,17 +181,25 @@
           <span id="ticket-total-valor">$0.00 MXN</span>
         </div>
 
-        <div class="ticket-alerta-info">
-          <span>📱</span>
-          <div>
-            <strong>Pedido por WhatsApp:</strong> Al enviar se abrirá un chat con HERFE con el resumen de tu pedido y tu folio.
+        <form id="pedido-form" class="pedido-form">
+          <div class="pedido-form-grid">
+            <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+            <label>Correo electrónico<input type="email" name="email" autocomplete="email" required></label>
+            <label>Teléfono<input type="tel" name="telefono" autocomplete="tel"></label>
+            <label>Código postal<input type="text" name="codigo_postal" autocomplete="postal-code"></label>
           </div>
-        </div>
-
-        <div class="ticket-acciones">
-          <a class="btn btn-whatsapp btn-bloque" id="btn-enviar-whatsapp" href="#" target="_blank" rel="noopener">📲 Enviar Pedido por WhatsApp</a>
-          <button class="btn btn-primario btn-bloque" id="btn-cerrar-ticket">Aceptar y continuar</button>
-        </div>
+          <label>Dirección o indicaciones de entrega<textarea name="direccion" rows="3" autocomplete="street-address"></textarea></label>
+          <input type="hidden" name="ticket">
+          <input type="hidden" name="pedido_fecha">
+          <input type="hidden" name="pedido_total">
+          <input type="hidden" name="pedido_resumen">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="pedido-honeypot">
+          <div class="ticket-acciones">
+            <button type="submit" class="btn btn-primario btn-bloque" id="pedido-form-submit">Enviar pedido por correo</button>
+            <button type="button" class="btn btn-secundario btn-bloque" id="btn-cerrar-ticket">Cerrar</button>
+          </div>
+          <p id="pedido-form-estado" class="pedido-form-estado" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -204,7 +208,7 @@
     <div class="footer-contenido">
       <div class="footer-col">
         <h4 class="logo footer-logo">HERFE<span>.</span></h4>
-        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por WhatsApp.</p>
+        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por correo electrónico.</p>
       </div>
       <div class="footer-col">
         <h4>Navegación</h4>
@@ -225,7 +229,7 @@
       <div class="footer-col footer-contacto">
         <h4>Contacto directo</h4>
         <p><a href="mailto:distribuidora.herfe@gmail.com">distribuidora.herfe@gmail.com</a></p>
-        <p>Pedidos y dudas por WhatsApp.</p>
+        <p>Pedidos y dudas por correo electrónico.</p>
       </div>
     </div>
     <div class="footer-bottom footer-legal-bar">

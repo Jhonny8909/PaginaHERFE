@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HERFE · Ropa y sandalias con estilo editorial. Compra directa y pedidos por WhatsApp.">
+    <meta name="description" content="HERFE · Ropa y sandalias con estilo editorial. Compra directa y pedidos por correo electrónico.">
   <title>HERFE | Ropa y sandalias con estilo editorial</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,6 @@
 
       <nav id="menu" class="menu" aria-label="Navegación principal">
         <a href="tienda.html" class="menu-enlace">Tienda</a>
-        <a href="#acerca" class="menu-enlace">Nosotros</a>
         <button class="btn-carrito-header" id="btn-abrir-carrito" aria-label="Ver carrito">
           <span>Carrito</span>
           <span class="badge-contador" id="contador">0</span>
@@ -69,7 +68,7 @@
       <div class="hero-editorial-texto">
         <span class="hero-eyebrow">HERFE · Colección 2026</span>
         <h1>Moda cotidiana con <em>alma editorial</em>.</h1>
-        <p>Ropa y sandalias seleccionadas para vestir todos los días con intención. Compra directa, atención cercana y entrega coordinada por WhatsApp.</p>
+        <p>Ropa y sandalias seleccionadas para vestir todos los días con intención. Compra directa, atención cercana y entrega coordinada por correo electronico.</p>
         <div class="hero-editorial-acciones">
           <a href="tienda.html" class="btn btn-primario">Ver catálogo</a>
           <a href="#acerca" class="btn btn-secundario">Conoce HERFE</a>
@@ -153,48 +152,31 @@
       <div class="carrusel-dots" id="carrusel-dots"></div>
     </section>
 
-    <section id="acerca" class="acerca-seccion">
-      <div class="acerca-contenido">
-
-        <div class="acerca-texto">
-          <span class="acerca-subtitulo">Nuestra esencia y compromiso</span>
-          <h2>¿Quiénes somos?</h2>
-          <p>
-            HERFE nace como un proyecto dedicado a acercar ropa y sandalias de estilo contemporáneo a precios accesibles. Seleccionamos cada pieza pensando en la comodidad, el color y la versatilidad del día a día.
-          </p>
-          <p>
-            Creemos en una compra cercana y transparente: sin intermediarios, con atención personal por WhatsApp y con la posibilidad de resolver dudas de talla, color y disponibilidad antes de confirmar tu pedido.
-          </p>
-
-          <div class="acerca-grid-features">
-            <div class="feature-card">
-              <span class="feature-icono">✨</span>
-              <h4>Selección cuidada</h4>
-              <p>Piezas elegidas por su comodidad, caída y variedad de color.</p>
-            </div>
-            <div class="feature-card">
-              <span class="feature-icono">💬</span>
-              <h4>Atención directa</h4>
-              <p>Chat personal para resolver dudas y confirmar tu pedido.</p>
-            </div>
-            <div class="feature-card">
-              <span class="feature-icono">⚡</span>
-              <h4>Compra ágil</h4>
-              <p>Sin registros complicados: elige, arma tu carrito y envía.</p>
-            </div>
-            <div class="feature-card">
-              <span class="feature-icono">📦</span>
-              <h4>Entrega coordinada</h4>
-              <p>Acordamos contigo la forma y el tiempo de entrega.</p>
-            </div>
-          </div>
+    <section class="hero-carrusel-seccion">
+      <div class="carrusel-encabezado">
+        <div class="carrusel-titulos">
+          <h2>Otros productos</h2>
+          <p>Más opciones de ropa y sandalias para completar tu estilo.</p>
         </div>
-
-        <div class="acerca-imagen-box">
-          <img src="assets/img/p13.png" alt="Poncho de cuadros HERFE" loading="lazy">
+        <div class="carrusel-controles-nav">
+          <button id="mas-carrusel-btn-prev" class="btn-carrusel-nav" aria-label="Anterior">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button id="mas-carrusel-btn-next" class="btn-carrusel-nav" aria-label="Siguiente">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
         </div>
-
       </div>
+
+      <div class="carrusel-viewport">
+        <div class="carrusel-track" id="mas-carrusel-track"></div>
+      </div>
+
+      <div class="carrusel-dots" id="mas-carrusel-dots"></div>
     </section>
 
     <section class="contacto-editorial-band" id="contacto">
@@ -227,7 +209,7 @@
         <span id="drawer-total-precio">$0.00 MXN</span>
       </div>
       <div class="drawer-acciones">
-        <button class="btn btn-whatsapp btn-bloque" id="btn-drawer-checkout">📲 Enviar Pedido por WhatsApp</button>
+        <button class="btn btn-primario btn-bloque" id="btn-drawer-checkout">Enviar pedido por correo</button>
         <a href="carrito.html" class="btn btn-secundario btn-bloque">Ver carrito completo</a>
       </div>
     </div>
@@ -238,7 +220,7 @@
       <div class="ticket-header">
         <div class="ticket-header-icono">✓</div>
         <h3>Tu ticket está listo</h3>
-        <p>Revisa tu pedido y envíalo por WhatsApp para confirmarlo</p>
+        <p>Revisa tu pedido y completa tus datos para enviarlo por correo</p>
       </div>
 
       <div class="ticket-cuerpo">
@@ -256,17 +238,41 @@
           <span id="ticket-total-valor">$0.00 MXN</span>
         </div>
 
-        <div class="ticket-alerta-info">
-          <span>📱</span>
-          <div>
-            <strong>Pedido por WhatsApp:</strong> Al enviar se abrirá un chat con HERFE con el resumen de tu pedido y tu folio.
+        <form id="pedido-form" class="pedido-form">
+          <div class="pedido-form-grid">
+            <label>
+              Nombre
+              <input type="text" name="nombre" autocomplete="name" required>
+            </label>
+            <label>
+              Correo electrónico
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>
+              Teléfono
+              <input type="tel" name="telefono" autocomplete="tel">
+            </label>
+            <label>
+              Código postal
+              <input type="text" name="codigo_postal" autocomplete="postal-code">
+            </label>
           </div>
-        </div>
+          <label>
+            Dirección o indicaciones de entrega
+            <textarea name="direccion" rows="3" autocomplete="street-address"></textarea>
+          </label>
+          <input type="hidden" name="ticket">
+          <input type="hidden" name="pedido_fecha">
+          <input type="hidden" name="pedido_total">
+          <input type="hidden" name="pedido_resumen">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="pedido-honeypot">
 
-        <div class="ticket-acciones">
-          <a class="btn btn-whatsapp btn-bloque" id="btn-enviar-whatsapp" href="#" target="_blank" rel="noopener">📲 Enviar Pedido por WhatsApp</a>
-          <button class="btn btn-primario btn-bloque" id="btn-cerrar-ticket">Aceptar y continuar</button>
-        </div>
+          <div class="ticket-acciones">
+            <button type="submit" class="btn btn-primario btn-bloque" id="pedido-form-submit">Enviar pedido por correo</button>
+            <button type="button" class="btn btn-secundario btn-bloque" id="btn-cerrar-ticket">Cerrar</button>
+          </div>
+          <p id="pedido-form-estado" class="pedido-form-estado" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
@@ -275,7 +281,7 @@
     <div class="footer-contenido">
       <div class="footer-col">
         <h4 class="logo footer-logo">HERFE<span>.</span></h4>
-        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por WhatsApp.</p>
+        <p>Ropa y sandalias con mirada editorial. Compra directa, atención cercana y pedidos confirmados por correo electrónico.</p>
       </div>
       <div class="footer-col">
         <h4>Navegación</h4>
@@ -296,7 +302,7 @@
       <div class="footer-col footer-contacto">
         <h4>Contacto directo</h4>
         <p><a href="mailto:distribuidora.herfe@gmail.com">distribuidora.herfe@gmail.com</a></p>
-        <p>Pedidos y dudas por WhatsApp.</p>
+        <p>Pedidos y dudas por correo electrónico.</p>
       </div>
     </div>
     <div class="footer-bottom footer-legal-bar">
