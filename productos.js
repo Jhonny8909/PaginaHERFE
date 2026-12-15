@@ -62,7 +62,7 @@ const PRODUCTOS = [
   },
   {
     id: 4,
-    nombre: "Falda Unitalla Varios Colores",
+    nombre: "Falda Unitalla",
     categoria: "Ropa",
     precio: 130,
     precioAnterior: null,
@@ -278,9 +278,9 @@ const PRODUCTOS = [
     precioAnterior: null,
     destacado: true,
     imagenes: ["assets/img/Sandalias.png", "assets/img/Sandalias 2.png", "assets/img/Sandalias 3.png", "assets/img/Sandalias4.png", "assets/img/Sandalias 5.png", "assets/img/Sandalias 6.png", "assets/img/Sandalias 7.png", "assets/img/Sandalias 8.png", "assets/img/Sandalias 9.png", "assets/img/Sandalias 10.png", "assets/img/Sandalias 11.png", "assets/img/Sandalias 12.png", "assets/img/Sandalias 13.png"],
-    descripcionCorta: "Sandalias cómodas y versátiles, disponibles en talla 23 a 26 MX y varios colores.",
-    descripcionLarga: "Diseño ligero para el día a día, con sujeción cómoda y acabados cuidados. Consulta disponibilidad de talla y color antes de confirmar tu pedido.",
-    talla: "23 a 26 MX (Consultar)",
+    descripcionCorta: "Sandalias cómodas y versátiles, disponibles en tallas 23 a 26 MX.",
+    descripcionLarga: "Diseño ligero para el día a día, con sujeción cómoda y acabados cuidados.",
+    talla: "23 a 26 MX",
     colores: [PALETA.negro, PALETA.cafe, PALETA.hueso, PALETA.terracota, PALETA.azul],
     permiteColorPersonalizado: true
   },
@@ -293,8 +293,8 @@ const PRODUCTOS = [
     destacado: false,
     imagenes: ["assets/img/Plasticas.png", "assets/img/Plasticas 2.png", "assets/img/Plasticas 3.png", "assets/img/Plasticas 4.png", "assets/img/Plasticas 5.png", "assets/img/Plasticas 6.png", "assets/img/Plasticas 7.png", "assets/img/Plasticas 8.png", "assets/img/Plasticas 9.png", "assets/img/Plasticas 10.png", "assets/img/Plasticas 11.png", "assets/img/Plasticas 12.png", "assets/img/Plasticas 13.png", "assets/img/Plasticas 14.png", "assets/img/Plasticas 15.png"],
     descripcionCorta: "Sandalias plásticas ligeras y resistentes, prácticas para el uso diario.",
-    descripcionLarga: "Fáciles de limpiar y cómodas para el calor. Disponibles en talla 23 a 26 MX; consulta colores y existencias.",
-    talla: "23 a 26 MX (Consultar)",
+    descripcionLarga: "Fáciles de limpiar y cómodas para el calor. Disponibles en talla 23 a 26 MX",
+    talla: "23 a 26 MX",
     colores: [PALETA.negro, PALETA.blanco, PALETA.rosa, PALETA.azul, PALETA.terracota],
     permiteColorPersonalizado: true
   }

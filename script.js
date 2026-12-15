@@ -52,15 +52,35 @@ function claveItem(productoId, variante) {
   return `${productoId}::${normalizarVariante(variante)}`;
 }
 
+function opcionesTalla(categoria) {
+  if (categoria === "Ropa") {
+    return [
+      { valor: "Chica", etiqueta: "Ch" },
+      { valor: "Mediana", etiqueta: "M" },
+      { valor: "Grande", etiqueta: "G" }
+    ];
+  }
+  if (categoria === "Sandalias") {
+    return ["23", "24", "25", "26"].map(talla => ({ valor: talla, etiqueta: talla }));
+  }
+  return [];
+}
+
+function tallaValida(categoria, talla) {
+  return opcionesTalla(categoria).some(opcion => opcion.valor === talla);
+}
+
 function obtenerVariantePorDefecto(producto) {
   return {
-    color: (producto.colores && producto.colores[0]) || null,
-    talla: producto.talla || "",
+    color: producto.categoria === "Ropa" || producto.categoria === "Sandalias" ? null : (producto.colores && producto.colores[0]) || null,
+    talla: producto.categoria === "Ropa" || producto.categoria === "Sandalias" ? "" : producto.talla || "",
     nota: ""
   };
 }
 
 function descripcionVariante(item) {
+  if (item.categoria === "Ropa") return "";
+  if (item.categoria === "Sandalias") return tallaValida(item.categoria, item.talla) ? `Talla ${item.talla}` : "";
   return [item.color, item.talla, item.nota].filter(Boolean).join(" · ");
 }
 
@@ -69,10 +89,15 @@ function agregarAlCarrito(productoId, cantidad = 1, variante = null) {
   if (!producto) return;
 
   const v = variante || obtenerVariantePorDefecto(producto);
+  if ((producto.categoria === "Ropa" || producto.categoria === "Sandalias") && !tallaValida(producto.categoria, v.talla)) {
+    alert("Elige una talla antes de agregar este producto al carrito.");
+    return;
+  }
   const key = claveItem(producto.id, v);
-  const colorNombre = v.color ? (v.color.nombre || String(v.color)) : "";
-  const talla = v.talla || producto.talla || "";
-  const nota = (v.nota || "").trim();
+  const sinColor = producto.categoria === "Ropa" || producto.categoria === "Sandalias";
+  const colorNombre = sinColor ? "" : v.color ? (v.color.nombre || String(v.color)) : "";
+  const talla = v.talla || (producto.categoria === "Sandalias" ? "" : producto.talla || "");
+  const nota = sinColor ? "" : (v.nota || "").trim();
 
   const carrito = obtenerCarrito();
   const index = carrito.findIndex(item => item.key === key);
@@ -158,6 +183,7 @@ function actualizarVistasCarrito() {
             <img src="${escaparAttr(item.imagen)}" alt="${escaparAttr(item.nombre)}" class="drawer-item-img">
             <div class="drawer-item-info">
               <h4 class="drawer-item-titulo">${escaparHtml(item.nombre)}</h4>
+              ${selectorTallaCarrito(item)}
               ${variante ? `<div class="drawer-item-variante">${escaparHtml(variante)}</div>` : ""}
               <div class="drawer-item-precio">${formatearMoneda(item.precio)}</div>
               <div class="drawer-item-cantidad">
@@ -264,6 +290,11 @@ function inicializarHeader() {
   if (btnCerrarDrawer) btnCerrarDrawer.addEventListener("click", cerrarCarritoDrawer);
   if (backdrop) backdrop.addEventListener("click", cerrarCarritoDrawer);
 
+  document.addEventListener("click", (e) => {
+    const botonTalla = e.target.closest("[data-carrito-talla]");
+    if (botonTalla) actualizarTallaItem(botonTalla.getAttribute("data-key"), botonTalla.getAttribute("data-carrito-talla"));
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       cerrarCarritoDrawer();
@@ -283,6 +314,40 @@ function inicializarHeader() {
   });
 }
 
+function actualizarTallaItem(key, talla) {
+  const carrito = obtenerCarrito();
+  const index = carrito.findIndex(item => item.key === key);
+  if (index === -1 || !tallaValida(carrito[index].categoria, talla)) return;
+
+  const item = carrito[index];
+  item.color = "";
+  item.nota = "";
+  item.talla = talla;
+  item.key = claveItem(item.id, { talla, color: null, nota: "" });
+
+  const duplicadoIndex = carrito.findIndex((otro, otroIndex) => otroIndex !== index && otro.key === item.key);
+  if (duplicadoIndex !== -1) {
+    carrito[duplicadoIndex].cantidad += item.cantidad;
+    carrito.splice(index, 1);
+  }
+  guardarCarrito(carrito);
+}
+
+function selectorTallaCarrito(item) {
+  const opciones = opcionesTalla(item.categoria);
+  if (opciones.length === 0) return "";
+  const talla = tallaValida(item.categoria, item.talla) ? item.talla : "";
+  return `
+    <label class="carrito-talla-label">
+      Talla
+      <span class="opciones-talla opciones-talla-carrito" role="group" aria-label="Talla para ${escaparAttr(item.nombre)}">
+        ${opciones.map(opcion => `
+          <button type="button" class="boton-talla ${talla === opcion.valor ? "activo" : ""}" data-carrito-talla="${escaparAttr(opcion.valor)}" data-key="${escaparAttr(item.key)}" aria-label="Talla ${escaparAttr(opcion.valor)}" aria-pressed="${talla === opcion.valor}" title="Talla ${escaparAttr(opcion.valor)}">${escaparHtml(opcion.etiqueta)}</button>
+        `).join("")}
+      </span>
+    </label>`;
+}
+
 function renderSwatchesDots(producto, interactivo) {
   const colores = producto.colores || [];
   return colores.slice(0, 8).map((c, i) => interactivo
@@ -298,6 +363,11 @@ function renderSwatches(producto, interactivo) {
 }
 
 function renderTarjetaProducto(producto, conBadge) {
+  const acciones = producto.categoria === "Ropa"
+    ? `<a href="producto.html?id=${producto.id}" class="btn btn-primario btn-sm btn-bloque">Elegir talla</a>`
+    : `
+      <a href="producto.html?id=${producto.id}" class="btn btn-primario btn-sm btn-bloque">Ver producto</a>
+      <button class="btn btn-secundario btn-sm" onclick="agregarAlCarrito(${producto.id})" title="Añadir al carrito" aria-label="Añadir ${escaparAttr(producto.nombre)} al carrito">🛒</button>`;
   return `
     <article class="producto-card">
       <a href="producto.html?id=${producto.id}" class="producto-card-img-wrapper" aria-label="Ver ${escaparAttr(producto.nombre)}">
@@ -312,8 +382,7 @@ function renderTarjetaProducto(producto, conBadge) {
           <span class="precio-actual">${formatearMoneda(producto.precio)}</span>
         </div>
         <div class="producto-card-acciones">
-          <a href="producto.html?id=${producto.id}" class="btn btn-primario btn-sm btn-bloque">Ver producto</a>
-          <button class="btn btn-secundario btn-sm" onclick="agregarAlCarrito(${producto.id})" title="Añadir al carrito" aria-label="Añadir ${escaparAttr(producto.nombre)} al carrito">🛒</button>
+          ${acciones}
         </div>
       </div>
     </article>`;
@@ -492,6 +561,12 @@ function inicializarDetalleProducto() {
   const urlParams = new URLSearchParams(window.location.search);
   const idParam = urlParams.get("id") || 1;
   const producto = obtenerProductoPorId(idParam) || PRODUCTOS[0];
+  const detalleGrid = detalleContenedor.querySelector(".detalle-grid");
+  const esRopa = producto.categoria === "Ropa";
+  const esSandalia = producto.categoria === "Sandalias";
+  if (detalleGrid) {
+    detalleGrid.classList.toggle("detalle-grid--sandalias", esSandalia);
+  }
 
   document.title = `${producto.nombre} | HERFE`;
 
@@ -500,6 +575,18 @@ function inicializarDetalleProducto() {
 
   const imgPrincipal = document.getElementById("detalle-img-principal");
   const miniaturasBox = document.getElementById("detalle-miniaturas");
+  let imagenActual = 0;
+
+  function mostrarImagen(indice) {
+    if (!producto.imagenes.length) return;
+    imagenActual = (indice + producto.imagenes.length) % producto.imagenes.length;
+    if (imgPrincipal) imgPrincipal.src = producto.imagenes[imagenActual];
+    if (miniaturasBox) {
+      const botones = miniaturasBox.querySelectorAll(".miniatura-btn");
+      botones.forEach((boton, index) => boton.classList.toggle("activa", index === imagenActual));
+      botones[imagenActual]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    }
+  }
 
   if (imgPrincipal) {
     imgPrincipal.src = producto.imagenes[0];
@@ -515,10 +602,35 @@ function inicializarDetalleProducto() {
     miniaturasBox.addEventListener("click", (e) => {
       const btn = e.target.closest(".miniatura-btn");
       if (!btn) return;
-      miniaturasBox.querySelectorAll(".miniatura-btn").forEach(b => b.classList.remove("activa"));
-      btn.classList.add("activa");
-      if (imgPrincipal) imgPrincipal.src = btn.getAttribute("data-src");
+      const indice = Array.from(miniaturasBox.querySelectorAll(".miniatura-btn")).indexOf(btn);
+      mostrarImagen(indice);
     });
+  }
+
+  const btnImagenAnterior = document.getElementById("detalle-imagen-anterior");
+  const btnImagenSiguiente = document.getElementById("detalle-imagen-siguiente");
+  if (producto.categoria !== "Sandalias" || producto.imagenes.length < 2) {
+    if (btnImagenAnterior) btnImagenAnterior.hidden = true;
+    if (btnImagenSiguiente) btnImagenSiguiente.hidden = true;
+  } else {
+    if (btnImagenAnterior) btnImagenAnterior.addEventListener("click", () => mostrarImagen(imagenActual - 1));
+    if (btnImagenSiguiente) btnImagenSiguiente.addEventListener("click", () => mostrarImagen(imagenActual + 1));
+
+    const imagenBox = imgPrincipal && imgPrincipal.closest(".imagen-principal-box");
+    let inicioToqueX = null;
+    if (imagenBox) {
+      imagenBox.addEventListener("touchstart", (e) => {
+        inicioToqueX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      imagenBox.addEventListener("touchend", (e) => {
+        if (inicioToqueX === null) return;
+        const desplazamiento = e.changedTouches[0].clientX - inicioToqueX;
+        if (Math.abs(desplazamiento) >= 40) {
+          mostrarImagen(imagenActual + (desplazamiento < 0 ? 1 : -1));
+        }
+        inicioToqueX = null;
+      }, { passive: true });
+    }
   }
 
   const catEl = document.getElementById("detalle-categoria");
@@ -540,14 +652,42 @@ function inicializarDetalleProducto() {
   }
   if (descEl) descEl.textContent = producto.descripcionLarga || producto.descripcionCorta;
 
-  let colorSeleccionado = (producto.colores && producto.colores[0]) || null;
+  let colorSeleccionado = esRopa || esSandalia ? null : (producto.colores && producto.colores[0]) || null;
   let notaSeleccionada = "";
+
+  const tallaSelectorWrapper = document.getElementById("detalle-talla-selector-wrapper");
+  const tallaBadgeWrapper = document.getElementById("detalle-talla-badge-wrapper");
+  const tallaOpcionesBox = document.getElementById("detalle-opciones-talla");
+  const requiereSeleccionTalla = esRopa || esSandalia;
+  if (tallaOpcionesBox) {
+    tallaOpcionesBox.innerHTML = opcionesTalla(producto.categoria).map(opcion => `
+      <button type="button" class="boton-talla" data-talla-opcion="${escaparAttr(opcion.valor)}" aria-label="Talla ${escaparAttr(opcion.valor)}" aria-pressed="false" title="Talla ${escaparAttr(opcion.valor)}">${escaparHtml(opcion.etiqueta)}</button>
+    `).join("");
+  }
+  const tallaBotones = tallaOpcionesBox ? tallaOpcionesBox.querySelectorAll("[data-talla-opcion]") : [];
+  let tallaSeleccionada = "";
+  const tallaEstado = document.getElementById("detalle-talla-estado");
+  const colorWrapper = document.getElementById("detalle-color-wrapper");
+  if (tallaSelectorWrapper) tallaSelectorWrapper.hidden = !requiereSeleccionTalla;
+  if (tallaBadgeWrapper) tallaBadgeWrapper.hidden = requiereSeleccionTalla;
+  if (colorWrapper) colorWrapper.hidden = esRopa || esSandalia;
 
   const tallaBadge = document.getElementById("detalle-talla-badge");
   if (tallaBadge) tallaBadge.textContent = producto.talla || "Unitalla";
+  tallaBotones.forEach(boton => {
+    boton.addEventListener("click", () => {
+      tallaSeleccionada = boton.getAttribute("data-talla-opcion");
+      tallaBotones.forEach(opcion => {
+        const seleccionado = opcion === boton;
+        opcion.classList.toggle("activo", seleccionado);
+        opcion.setAttribute("aria-pressed", String(seleccionado));
+      });
+      if (tallaEstado) tallaEstado.textContent = "";
+    });
+  });
 
   const coloresBox = document.getElementById("detalle-colores-lista");
-  if (coloresBox) {
+  if (coloresBox && !esRopa && !esSandalia) {
     coloresBox.innerHTML = renderSwatchesDots(producto, true);
     coloresBox.addEventListener("click", (e) => {
       const dot = e.target.closest(".swatch-dot");
@@ -561,15 +701,30 @@ function inicializarDetalleProducto() {
 
   const notaWrapper = document.getElementById("detalle-nota-wrapper");
   const notaInput = document.getElementById("detalle-nota-variante");
-  if (notaWrapper) notaWrapper.hidden = !producto.permiteColorPersonalizado;
-  if (notaInput) {
+  if (notaWrapper) notaWrapper.hidden = esRopa || esSandalia || !producto.permiteColorPersonalizado;
+  if (notaInput && !esRopa && !esSandalia) {
     notaInput.value = "";
     notaInput.placeholder = "Ej. tono vino, estampado floral…";
     notaInput.addEventListener("input", () => { notaSeleccionada = notaInput.value; });
   }
 
   function varianteActual() {
-    return { color: colorSeleccionado, talla: producto.talla, nota: notaSeleccionada };
+    return {
+      color: colorSeleccionado,
+      talla: requiereSeleccionTalla ? tallaSeleccionada : producto.talla,
+      nota: requiereSeleccionTalla ? "" : notaSeleccionada
+    };
+  }
+
+  function validarTallaSeleccionada() {
+    if (!requiereSeleccionTalla || tallaValida(producto.categoria, tallaSeleccionada)) return true;
+    if (tallaBotones[0]) tallaBotones[0].focus();
+    if (tallaEstado) {
+      tallaEstado.textContent = esSandalia
+        ? "Selecciona una talla del 23 al 26 para continuar."
+        : "Selecciona chica, mediana o grande para continuar.";
+    }
+    return false;
   }
 
   let cantidadSeleccionada = 1;
@@ -593,6 +748,7 @@ function inicializarDetalleProducto() {
   const btnAgregar = document.getElementById("btn-detalle-agregar");
   if (btnAgregar) {
     btnAgregar.addEventListener("click", () => {
+      if (!validarTallaSeleccionada()) return;
       agregarAlCarrito(producto.id, cantidadSeleccionada, varianteActual());
     });
   }
@@ -600,13 +756,15 @@ function inicializarDetalleProducto() {
   const btnComprarAhora = document.getElementById("btn-detalle-comprar");
   if (btnComprarAhora) {
     btnComprarAhora.addEventListener("click", () => {
+      if (!validarTallaSeleccionada()) return;
       const v = varianteActual();
       mostrarTicketModal([{
         id: producto.id,
         nombre: producto.nombre,
         precio: producto.precio,
         cantidad: cantidadSeleccionada,
-        color: v.color ? v.color.nombre : "",
+        categoria: producto.categoria,
+        color: requiereSeleccionTalla ? "" : v.color ? v.color.nombre : "",
         talla: v.talla || "",
         nota: v.nota || ""
       }], false);
@@ -651,6 +809,7 @@ function renderizarPaginaCarrito() {
             <div>
               <h4 class="carrito-item-nombre">${escaparHtml(item.nombre)}</h4>
               <span class="carrito-item-categoria">${escaparHtml(item.categoria)}</span>
+              ${selectorTallaCarrito(item)}
               ${variante ? `<div class="carrito-item-variante">${escaparHtml(variante)}</div>` : ""}
               <div class="carrito-item-unitario">${formatearMoneda(item.precio)} c/u</div>
             </div>
@@ -693,9 +852,17 @@ function enviarPedidoDesdeCarrito() {
   mostrarTicketModal(carrito, true);
 }
 
+function hayPrendaSinTalla(articulos) {
+  return articulos.find(item => opcionesTalla(item.categoria).length > 0 && !tallaValida(item.categoria, item.talla));
+}
+
 function construirResumenPedido(articulos, ticketId) {
   const lineas = articulos.map(item => {
-    const variante = [item.color, item.talla, item.nota].filter(Boolean).join(" / ");
+    const variante = item.categoria === "Ropa"
+      ? `Talla ${item.talla}`
+      : item.categoria === "Sandalias"
+        ? tallaValida(item.categoria, item.talla) ? `Talla ${item.talla}` : ""
+        : [item.color, item.talla, item.nota].filter(Boolean).join(" / ");
     const sufijo = variante ? ` [${variante}]` : "";
     return `${item.cantidad}x ${item.nombre}${sufijo} — ${formatearMoneda(item.precio * item.cantidad)}`;
   });
@@ -707,6 +874,15 @@ function construirResumenPedido(articulos, ticketId) {
 function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
   const modal = document.getElementById("ticket-modal-overlay");
   if (!modal) return;
+
+  const prendaSinTalla = hayPrendaSinTalla(articulos);
+  if (prendaSinTalla) {
+    alert(`Selecciona una talla para ${prendaSinTalla.nombre} antes de continuar.`);
+    const selectores = document.querySelectorAll("[data-carrito-talla]");
+    const selectorPendiente = Array.from(selectores).find(selector => selector.getAttribute("data-key") === prendaSinTalla.key);
+    if (selectorPendiente) selectorPendiente.focus();
+    return;
+  }
 
   const total = articulos.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
   const ticketId = "TK-" + Math.floor(100000 + Math.random() * 900000);
@@ -730,7 +906,11 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
 
   if (ticketListaEl) {
     ticketListaEl.innerHTML = articulos.map(item => {
-      const variante = [item.color, item.talla, item.nota].filter(Boolean).join(" · ");
+      const variante = item.categoria === "Ropa"
+        ? `Talla ${item.talla}`
+        : item.categoria === "Sandalias"
+          ? tallaValida(item.categoria, item.talla) ? `Talla ${item.talla}` : ""
+          : [item.color, item.talla, item.nota].filter(Boolean).join(" · ");
       return `
         <div class="ticket-articulo-fila">
           <span>
@@ -886,6 +1066,14 @@ document.addEventListener("DOMContentLoaded", () => {
     btnDrawerCheckout.addEventListener("click", () => {
       const carrito = obtenerCarrito();
       if (carrito.length > 0) {
+        const prendaSinTalla = hayPrendaSinTalla(carrito);
+        if (prendaSinTalla) {
+          alert(`Selecciona una talla para ${prendaSinTalla.nombre} antes de continuar.`);
+          const selectorPendiente = Array.from(document.querySelectorAll("[data-carrito-talla]"))
+            .find(boton => boton.getAttribute("data-key") === prendaSinTalla.key);
+          if (selectorPendiente) selectorPendiente.focus();
+          return;
+        }
         cerrarCarritoDrawer();
         mostrarTicketModal(carrito, true);
       }

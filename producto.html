@@ -70,6 +70,16 @@
       <div class="galeria-contenedor">
         <div class="imagen-principal-box">
           <img id="detalle-img-principal" src="" alt="Imagen de producto">
+          <button type="button" class="navegacion-imagen navegacion-imagen-anterior" id="detalle-imagen-anterior" aria-label="Imagen anterior">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="navegacion-imagen navegacion-imagen-siguiente" id="detalle-imagen-siguiente" aria-label="Imagen siguiente">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
         </div>
         <div class="miniaturas-row" id="detalle-miniaturas"></div>
       </div>
@@ -86,11 +96,16 @@
         <p class="detalle-descripcion" id="detalle-descripcion">Cargando detalles del producto...</p>
 
         <div class="variante-selector-box" id="detalle-variantes-box">
-          <div class="variante-fila">
+          <div class="variante-fila" id="detalle-talla-selector-wrapper">
+            <span class="variante-etiqueta">Talla</span>
+            <div class="opciones-talla" id="detalle-opciones-talla" role="group" aria-label="Selecciona una talla">
+            </div>
+          </div>
+          <div class="variante-fila" id="detalle-talla-badge-wrapper">
             <span class="variante-etiqueta">Talla</span>
             <span class="badge-talla" id="detalle-talla-badge">Unitalla</span>
           </div>
-          <div class="variante-fila">
+          <div class="variante-fila" id="detalle-color-wrapper">
             <span class="variante-etiqueta">Color</span>
             <div class="swatches-row" id="detalle-colores-lista"></div>
           </div>
@@ -98,6 +113,7 @@
             <label for="detalle-nota-variante">Nota de variante (opcional)</label>
             <input type="text" id="detalle-nota-variante" placeholder="Ej. tono vino, estampado floral…">
           </div>
+          <p id="detalle-talla-estado" class="detalle-talla-estado" role="status" aria-live="polite"></p>
         </div>
 
         <div class="selector-cantidad-wrapper">
