@@ -2,7 +2,9 @@ const CONFIG_HERFE = {
   marca: "HERFE",
   razonSocial: "DISTRIBUIDORA HERFE SA DE CV",
   correoContacto: "distribuidora.herfe@gmail.com",
-  formspreeEndpoint: "https://formspree.io/f/myejjjqj"
+  proveedorCorreo: "resend",
+  formspreeEndpoint: "https://formspree.io/f/myejjjqj",
+  resendEndpoint: ""
 };
 
 const STORAGE_KEY_CARRITO = "herfe_carrito_v1";
@@ -933,7 +935,7 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
     if (estado) estado.textContent = "";
 
     if (!pedidoForm.dataset.bound) {
-      pedidoForm.addEventListener("submit", enviarPedidoPorFormspree);
+      pedidoForm.addEventListener("submit", enviarPedido);
       pedidoForm.dataset.bound = "1";
     }
   }
@@ -942,16 +944,22 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
   document.body.style.overflow = "hidden";
 }
 
-async function enviarPedidoPorFormspree(evento) {
+async function enviarPedido(evento) {
   evento.preventDefault();
 
   const form = evento.currentTarget;
   const estado = document.getElementById("pedido-form-estado");
   const boton = document.getElementById("pedido-form-submit");
+  const proveedor = CONFIG_HERFE.proveedorCorreo.toLowerCase();
+  const endpoint = proveedor === "resend"
+    ? CONFIG_HERFE.resendEndpoint
+    : CONFIG_HERFE.formspreeEndpoint;
 
-  if (CONFIG_HERFE.formspreeEndpoint.includes("TU_ID_FORMSPREE")) {
+  if (!endpoint || endpoint.includes("TU_ID_FORMSPREE") || endpoint.includes("TU-SUBDOMINIO")) {
     if (estado) {
-      estado.textContent = "Falta configurar el ID de Formspree en script.js.";
+      estado.textContent = proveedor === "resend"
+        ? "Falta configurar la URL del Worker de Resend en script.js."
+        : "Falta configurar el ID de Formspree en script.js.";
       estado.className = "pedido-form-estado error";
     }
     return;
@@ -967,15 +975,18 @@ async function enviarPedidoPorFormspree(evento) {
   }
 
   try {
-    const respuesta = await fetch(CONFIG_HERFE.formspreeEndpoint, {
+    const respuesta = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Accept": "application/json"
       },
       body: new FormData(form)
     });
+    const resultado = await respuesta.json().catch(() => ({}));
 
-    if (!respuesta.ok) throw new Error("No se pudo enviar el pedido");
+    if (!respuesta.ok || (proveedor === "resend" && resultado.ok !== true)) {
+      throw new Error(resultado.error || "No se pudo enviar el pedido");
+    }
 
     if (estado) {
       estado.textContent = "✓ Pedido enviado. Nos pondremos en contacto contigo por correo.";
@@ -985,6 +996,7 @@ async function enviarPedidoPorFormspree(evento) {
     if (form.dataset.vaciar === "true") vaciarCarrito();
     if (boton) boton.textContent = "Pedido enviado";
   } catch (error) {
+    console.error("Error al enviar el pedido:", error);
     if (estado) {
       estado.textContent = "No pudimos enviar el pedido. Inténtalo nuevamente.";
       estado.className = "pedido-form-estado error";

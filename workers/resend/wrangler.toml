@@ -1,0 +1,8 @@
+name = "herfe-resend"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+RESEND_TO = "distribuidora.herfe@gmail.com"
+RESEND_FROM = "HERFE <onboarding@resend.dev>"
+ALLOWED_ORIGINS = "https://jhonny8909.github.io,http://localhost:8080,http://127.0.0.1:8080"
