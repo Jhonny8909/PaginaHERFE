@@ -2158,6 +2158,11 @@ a {
   flex-shrink: 0;
 }
 
+.contacto-correo {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
 .contacto-copiado-msg {
   font-size: 0.88rem;
   font-weight: 600;
