@@ -4,7 +4,7 @@ const CONFIG_HERFE = {
   correoContacto: "distribuidora.herfe@gmail.com",
   proveedorCorreo: "resend",
   formspreeEndpoint: "https://formspree.io/f/myejjjqj",
-  resendEndpoint: ""
+  resendEndpoint: "https://herfe-resend.workers.dev"
 };
 
 const STORAGE_KEY_CARRITO = "herfe_carrito_v1";
@@ -932,7 +932,16 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
     pedidoForm.querySelector("[name='pedido_resumen']").value = construirResumenPedido(articulos, ticketId);
 
     const estado = document.getElementById("pedido-form-estado");
-    if (estado) estado.textContent = "";
+    if (estado) {
+      estado.textContent = "";
+      estado.className = "pedido-form-estado";
+    }
+
+    const boton = document.getElementById("pedido-form-submit");
+    if (boton) {
+      boton.disabled = false;
+      boton.textContent = "Enviar pedido por correo";
+    }
 
     if (!pedidoForm.dataset.bound) {
       pedidoForm.addEventListener("submit", enviarPedido);
@@ -950,12 +959,13 @@ async function enviarPedido(evento) {
   const form = evento.currentTarget;
   const estado = document.getElementById("pedido-form-estado");
   const boton = document.getElementById("pedido-form-submit");
-  const proveedor = CONFIG_HERFE.proveedorCorreo.toLowerCase();
+  const seleccionado = form.querySelector("input[name='proveedor_envio']:checked");
+  const proveedor = (seleccionado ? seleccionado.value : CONFIG_HERFE.proveedorCorreo || "formspree").toLowerCase();
   const endpoint = proveedor === "resend"
     ? CONFIG_HERFE.resendEndpoint
     : CONFIG_HERFE.formspreeEndpoint;
 
-  if (!endpoint || endpoint.includes("TU_ID_FORMSPREE") || endpoint.includes("TU-SUBDOMINIO")) {
+  if (!endpoint || endpoint.includes("TU_ID_FORMSPREE") || endpoint.includes("TU-SUBDOMINIO") || endpoint.includes("TU-WORKER")) {
     if (estado) {
       estado.textContent = proveedor === "resend"
         ? "Falta configurar la URL del Worker de Resend en script.js."
@@ -989,7 +999,8 @@ async function enviarPedido(evento) {
     }
 
     if (estado) {
-      estado.textContent = "✓ Pedido enviado. Nos pondremos en contacto contigo por correo.";
+      const etiquetaProveedor = proveedor === "resend" ? "Resend" : "Formspree";
+      estado.textContent = `✓ Pedido enviado vía ${etiquetaProveedor}. Nos pondremos en contacto contigo por correo.`;
       estado.className = "pedido-form-estado success";
     }
 

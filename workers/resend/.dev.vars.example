@@ -1,1 +1,5 @@
+# Copia este archivo a ".dev.vars" y pega tu API key real.
+# ".dev.vars" está en .gitignore, así que NO se sube a GitHub.
 RESEND_API_KEY=re_pon_aqui_tu_api_key
+RESEND_FROM=HERFE <onboarding@resend.dev>
+RESEND_TO=distribuidora.herfe@gmail.com
