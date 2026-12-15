@@ -2,7 +2,9 @@ const CONFIG_HERFE = {
   marca: "HERFE",
   razonSocial: "DISTRIBUIDORA HERFE SA DE CV",
   correoContacto: "distribuidora.herfe@gmail.com",
-  formspreeEndpoint: "https://formspree.io/f/myejjjqj"
+  proveedorCorreo: "formspree",
+  formspreeEndpoint: "https://formspree.io/f/myejjjqj",
+  resendEndpoint: "https://herfe-resend.workers.dev"
 };
 
 const STORAGE_KEY_CARRITO = "herfe_carrito_v1";
@@ -930,10 +932,19 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
     pedidoForm.querySelector("[name='pedido_resumen']").value = construirResumenPedido(articulos, ticketId);
 
     const estado = document.getElementById("pedido-form-estado");
-    if (estado) estado.textContent = "";
+    if (estado) {
+      estado.textContent = "";
+      estado.className = "pedido-form-estado";
+    }
+
+    const boton = document.getElementById("pedido-form-submit");
+    if (boton) {
+      boton.disabled = false;
+      boton.textContent = "Enviar pedido por correo";
+    }
 
     if (!pedidoForm.dataset.bound) {
-      pedidoForm.addEventListener("submit", enviarPedidoPorFormspree);
+      pedidoForm.addEventListener("submit", enviarPedido);
       pedidoForm.dataset.bound = "1";
     }
   }
@@ -942,16 +953,23 @@ function mostrarTicketModal(articulos, vaciarAlCerrar = false) {
   document.body.style.overflow = "hidden";
 }
 
-async function enviarPedidoPorFormspree(evento) {
+async function enviarPedido(evento) {
   evento.preventDefault();
 
   const form = evento.currentTarget;
   const estado = document.getElementById("pedido-form-estado");
   const boton = document.getElementById("pedido-form-submit");
+  const seleccionado = form.querySelector("input[name='proveedor_envio']:checked");
+  const proveedor = (seleccionado ? seleccionado.value : CONFIG_HERFE.proveedorCorreo || "formspree").toLowerCase();
+  const endpoint = proveedor === "resend"
+    ? CONFIG_HERFE.resendEndpoint
+    : CONFIG_HERFE.formspreeEndpoint;
 
-  if (CONFIG_HERFE.formspreeEndpoint.includes("TU_ID_FORMSPREE")) {
+  if (!endpoint || endpoint.includes("TU_ID_FORMSPREE") || endpoint.includes("TU-WORKER")) {
     if (estado) {
-      estado.textContent = "Falta configurar el ID de Formspree en script.js.";
+      estado.textContent = proveedor === "resend"
+        ? "Falta configurar la URL del Worker de Resend en script.js."
+        : "Falta configurar el ID de Formspree en script.js.";
       estado.className = "pedido-form-estado error";
     }
     return;
@@ -967,7 +985,7 @@ async function enviarPedidoPorFormspree(evento) {
   }
 
   try {
-    const respuesta = await fetch(CONFIG_HERFE.formspreeEndpoint, {
+    const respuesta = await fetch(endpoint, {
       method: "POST",
       headers: {
         "Accept": "application/json"
@@ -978,7 +996,8 @@ async function enviarPedidoPorFormspree(evento) {
     if (!respuesta.ok) throw new Error("No se pudo enviar el pedido");
 
     if (estado) {
-      estado.textContent = "✓ Pedido enviado. Nos pondremos en contacto contigo por correo.";
+      const etiquetaProveedor = proveedor === "resend" ? "Resend" : "Formspree";
+      estado.textContent = `✓ Pedido enviado vía ${etiquetaProveedor}. Nos pondremos en contacto contigo por correo.`;
       estado.className = "pedido-form-estado success";
     }
 

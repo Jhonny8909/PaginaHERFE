@@ -1,0 +1,9 @@
+name = "herfe-resend"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Variables no secretas (opcionales). Los secretos se cargan con:
+#   wrangler secret put RESEND_API_KEY
+# [vars]
+# RESEND_FROM = "HERFE <pedidos@tudominio.com>"
+# RESEND_TO = "distribuidora.herfe@gmail.com"

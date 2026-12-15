@@ -210,6 +210,17 @@
           <input type="hidden" name="pedido_total">
           <input type="hidden" name="pedido_resumen">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="pedido-honeypot">
+          <fieldset class="pedido-proveedor">
+            <legend>Servicio de envío</legend>
+            <label class="pedido-proveedor-opcion">
+              <input type="radio" name="proveedor_envio" value="resend" checked>
+              <span>Resend</span>
+            </label>
+            <label class="pedido-proveedor-opcion">
+              <input type="radio" name="proveedor_envio" value="formspree">
+              <span>Formspree</span>
+            </label>
+          </fieldset>
           <div class="ticket-acciones">
             <button type="submit" class="btn btn-primario btn-bloque" id="pedido-form-submit">Enviar pedido por correo</button>
             <button type="button" class="btn btn-secundario btn-bloque" id="btn-cerrar-ticket">Cerrar</button>

@@ -1482,6 +1482,49 @@ a {
   margin-bottom: 12px;
 }
 
+.pedido-proveedor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+.pedido-proveedor legend {
+  color: var(--color-texto-secundario);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.pedido-form label.pedido-proveedor-opcion {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde-sm);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pedido-form label.pedido-proveedor-opcion:has(input:checked) {
+  border-color: var(--color-texto);
+  background: rgba(20, 20, 19, 0.04);
+}
+
+.pedido-form label.pedido-proveedor-opcion input[type="radio"] {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  accent-color: var(--color-texto);
+}
+
 .pedido-honeypot {
   position: absolute;
   left: -9999px;

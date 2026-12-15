@@ -1,0 +1,10 @@
+# Secretos locales (nunca subir)
+workers/resend/.dev.vars
+.dev.vars
+
+# Dependencias
+node_modules/
+
+# Sistema
+.DS_Store
+Thumbs.db
