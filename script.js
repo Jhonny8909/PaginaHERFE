@@ -4,7 +4,7 @@ const CONFIG_HERFE = {
   correoContacto: "distribuidora.herfe@gmail.com",
   proveedorCorreo: "resend",
   formspreeEndpoint: "https://formspree.io/f/myejjjqj",
-  resendEndpoint: "https://herfe-resend.workers.dev"
+  resendEndpoint: "https://herfe-resend.herfe-resend.workers.dev"
 };
 
 const STORAGE_KEY_CARRITO = "herfe_carrito_v1";

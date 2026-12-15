@@ -102,7 +102,8 @@ export default {
       return json({ error: "Falta configurar la API key de Resend en el Worker" }, 500, headers);
     }
 
-    const destinatarios = (env.RESEND_TO || "distribuidora.herfe@gmail.com")
+    const from = env.RESEND_FROM || "HERFE <onboarding@resend.dev>";
+    const to = (env.RESEND_TO || "jonathan_2910mp@outlook.com")
       .split(",")
       .map(destino => destino.trim())
       .filter(Boolean);
