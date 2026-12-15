@@ -2,7 +2,7 @@ const CONFIG_HERFE = {
   marca: "HERFE",
   razonSocial: "DISTRIBUIDORA HERFE SA DE CV",
   correoContacto: "distribuidora.herfe@gmail.com",
-  formspreeEndpoint: "https://formspree.io/f/TU_ID_FORMSPREE"
+  formspreeEndpoint: "https://formspree.io/f/myejjjqj"
 };
 
 const STORAGE_KEY_CARRITO = "herfe_carrito_v1";
