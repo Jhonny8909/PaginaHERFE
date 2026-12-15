@@ -993,7 +993,11 @@ async function enviarPedido(evento) {
       body: new FormData(form)
     });
 
-    if (!respuesta.ok) throw new Error("No se pudo enviar el pedido");
+    if (!respuesta.ok) {
+      const payload = await respuesta.json().catch(() => ({}));
+      const detalle = payload.error || payload.message || `HTTP ${respuesta.status}`;
+      throw new Error(detalle);
+    }
 
     if (estado) {
       const etiquetaProveedor = proveedor === "resend" ? "Resend" : "Formspree";
@@ -1004,8 +1008,9 @@ async function enviarPedido(evento) {
     if (form.dataset.vaciar === "true") vaciarCarrito();
     if (boton) boton.textContent = "Pedido enviado";
   } catch (error) {
+    console.error("Error al enviar pedido:", error);
     if (estado) {
-      estado.textContent = "No pudimos enviar el pedido. Inténtalo nuevamente.";
+      estado.textContent = `No pudimos enviar el pedido (${error.message || "error de red"}).`;
       estado.className = "pedido-form-estado error";
     }
     if (boton) {
