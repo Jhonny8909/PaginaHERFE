@@ -231,25 +231,6 @@ function obtenerCategoriaActivaFiltro() {
 }
 
 function inicializarHeader() {
-  const btnMenu = document.getElementById("btn-menu");
-  const menu = document.getElementById("menu");
-
-  if (btnMenu && menu) {
-    btnMenu.addEventListener("click", () => {
-      const abierto = menu.classList.toggle("abierto");
-      btnMenu.classList.toggle("abierto");
-      btnMenu.setAttribute("aria-expanded", abierto);
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!menu.contains(e.target) && !btnMenu.contains(e.target) && menu.classList.contains("abierto")) {
-        menu.classList.remove("abierto");
-        btnMenu.classList.remove("abierto");
-        btnMenu.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
   const buscadorWrapper = document.querySelector(".buscador-wrapper.expandible");
   const buscadorInput = document.getElementById("buscador-input");
   const formBuscador = document.getElementById("form-buscador");
@@ -365,7 +346,7 @@ function renderSwatches(producto, interactivo) {
 }
 
 function renderTarjetaProducto(producto, conBadge) {
-  const acciones = producto.categoria === "Ropa"
+  const acciones = opcionesTalla(producto.categoria).length > 0
     ? `<a href="producto.html?id=${producto.id}" class="btn btn-primario btn-sm btn-bloque">Elegir talla</a>`
     : `
       <a href="producto.html?id=${producto.id}" class="btn btn-primario btn-sm btn-bloque">Ver producto</a>
@@ -404,9 +385,8 @@ function inicializarCarrusel(config) {
   let cardsVisibles = calcularCardsVisibles();
 
   function calcularCardsVisibles() {
-    if (window.innerWidth <= 768) return 1;
     if (window.innerWidth <= 1024) return 2;
-    return 3;
+    return 4;
   }
 
   let maxIndex = Math.max(0, productosCarrusel.length - cardsVisibles);
@@ -427,7 +407,7 @@ function inicializarCarrusel(config) {
     const card = track.querySelector(".producto-card");
     if (!card) return;
     const cardWidth = card.getBoundingClientRect().width;
-    const gap = 24;
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
     track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
     if (dotsContainer) {
       dotsContainer.querySelectorAll(".carrusel-dot").forEach((dot, idx) => {
@@ -800,7 +780,6 @@ function renderizarPaginaCarrito() {
     <div class="carrito-tabla-box">
       <div class="carrito-tabla-encabezado">
         <h3>Artículos seleccionados (${totalArticulos})</h3>
-        <button class="btn btn-sm btn-secundario" data-carrito-accion="vaciar">Vaciar carrito</button>
       </div>
       ${carrito.map(item => {
         const key = escaparAttr(item.key);
@@ -808,7 +787,7 @@ function renderizarPaginaCarrito() {
         return `
           <div class="carrito-item-row">
             <img src="${escaparAttr(item.imagen)}" alt="${escaparAttr(item.nombre)}" class="carrito-item-row-img">
-            <div>
+            <div class="carrito-item-info">
               <h4 class="carrito-item-nombre">${escaparHtml(item.nombre)}</h4>
               <span class="carrito-item-categoria">${escaparHtml(item.categoria)}</span>
               ${selectorTallaCarrito(item)}
@@ -826,6 +805,7 @@ function renderizarPaginaCarrito() {
             </div>
           </div>`;
       }).join("")}
+      <button class="btn btn-sm btn-secundario carrito-vaciar-btn" data-carrito-accion="vaciar">Vaciar carrito</button>
     </div>`;
 
   resumenContainer.innerHTML = `
