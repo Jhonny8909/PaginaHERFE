@@ -1525,6 +1525,12 @@ a {
   accent-color: var(--color-texto);
 }
 
+.pedido-proveedor-nota {
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: #b45309;
+}
+
 .pedido-honeypot {
   position: absolute;
   left: -9999px;

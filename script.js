@@ -995,7 +995,8 @@ async function enviarPedido(evento) {
     const resultado = await respuesta.json().catch(() => ({}));
 
     if (!respuesta.ok || (proveedor === "resend" && resultado.ok !== true)) {
-      throw new Error(resultado.error || "No se pudo enviar el pedido");
+      const detalle = resultado.error || resultado.message || `HTTP ${respuesta.status}`;
+      throw new Error(detalle);
     }
 
     if (estado) {
@@ -1009,7 +1010,7 @@ async function enviarPedido(evento) {
   } catch (error) {
     console.error("Error al enviar el pedido:", error);
     if (estado) {
-      estado.textContent = "No pudimos enviar el pedido. Inténtalo nuevamente.";
+      estado.textContent = `No pudimos enviar el pedido (${error.message || "error de red"}).`;
       estado.className = "pedido-form-estado error";
     }
     if (boton) {
