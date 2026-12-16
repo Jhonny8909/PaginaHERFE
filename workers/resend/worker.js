@@ -105,7 +105,7 @@ export default {
     }
 
     const from = env.RESEND_FROM || "HERFE <onboarding@resend.dev>";
-    const destinatarios = (env.RESEND_TO || "jonathan_2910mp@outlook.com")
+    const destinatarios = (env.RESEND_TO || "distribuidora.herfe@gmail.com")
       .split(",")
       .map(destino => destino.trim())
       .filter(Boolean);

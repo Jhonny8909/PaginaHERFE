@@ -980,8 +980,7 @@ async function enviarPedido(evento) {
     }
 
     if (estado) {
-      const etiquetaProveedor = proveedor === "resend" ? "Resend" : "Formspree";
-      estado.textContent = `✓ Pedido enviado vía ${etiquetaProveedor}. Nos pondremos en contacto contigo por correo.`;
+      estado.textContent = "✓ Pedido enviado. Nos pondremos en contacto contigo por correo.";
       estado.className = "pedido-form-estado success";
     }
 
