@@ -1,4 +1,6 @@
 const ORIGENES_PREDETERMINADOS = [
+  "https://distribuidoraherfe.com.mx",
+  "https://www.distribuidoraherfe.com.mx",
   "https://jhonny8909.github.io",
   "http://localhost:8080",
   "http://127.0.0.1:8080"
@@ -103,7 +105,7 @@ export default {
     }
 
     const from = env.RESEND_FROM || "HERFE <onboarding@resend.dev>";
-    const to = (env.RESEND_TO || "jonathan_2910mp@outlook.com")
+    const destinatarios = (env.RESEND_TO || "distribuidora.herfe@gmail.com")
       .split(",")
       .map(destino => destino.trim())
       .filter(Boolean);
@@ -159,7 +161,7 @@ export default {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          from: env.RESEND_FROM || "HERFE <onboarding@resend.dev>",
+          from,
           to: destinatarios,
           reply_to: email,
           subject: `Nuevo pedido HERFE ${ticket}`,
